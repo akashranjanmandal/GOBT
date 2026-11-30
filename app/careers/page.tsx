@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CONTACT, OPEN_JOBS, applyMailto } from "@/lib/content";
+import { OPEN_JOBS } from "@/lib/content";
 import { SITE, jsonLd } from "@/lib/seo";
 import Nav from "@/components/ui/Nav";
 import Footer from "@/components/sections/Footer";
+import ApplyForm from "@/components/careers/ApplyForm";
 import { IconArrow } from "@/components/ui/icons";
 
-const TITLE = "Careers — Jobs at a Deep-Tech Company in Kolkata";
-const DESCRIPTION = `Join GOBT, a DPIIT-recognised deep-tech company in Kolkata. Open roles: ${OPEN_JOBS.map((j) => j.title).join(", ")}. Apply by email at ${CONTACT.careers}.`;
+const TITLE = "Careers — Software & AI Internships (Work from Home)";
+const DESCRIPTION = `6-month work-from-home internships at GOBT, a DPIIT-recognised deep-tech company in Kolkata, for final and pre-final year students: ${OPEN_JOBS.map((j) => j.title).join(", ")}. Paid after a 2-month probation. Apply online.`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -40,13 +41,13 @@ export default function CareersPage() {
             <span aria-hidden="true">/</span>
             <span aria-current="page">Careers</span>
           </nav>
-          <h1 className="sp-title">Build deep-tech products with us</h1>
+          <h1 className="sp-title">Internships at GOBT</h1>
           <p className="sp-lede">
-            GOBT is a small team building deep-tech products for real businesses. Here are the roles we&apos;re hiring for right now.
+            6-month, work-from-home internships for final and pre-final year students. The first 2 months are a free probation; interns who perform well are then converted to a paid internship.
           </p>
           <div className="sp-ctas">
             <a href="#roles" className="btn btn-gold btn-lg">
-              <span className="btn-label">See open roles</span>
+              <span className="btn-label">See internships</span>
               <span className="btn-arrow" aria-hidden="true">↓</span>
             </a>
           </div>
@@ -54,7 +55,7 @@ export default function CareersPage() {
 
         <section className="sp-block wrap" id="roles" aria-labelledby="cp-roles">
           <h2 className="sp-h2" id="cp-roles">
-            Open roles
+            Open internships
           </h2>
           <ul className="jobs">
             {OPEN_JOBS.map((job) => (
@@ -74,9 +75,9 @@ export default function CareersPage() {
                   {/* static, trusted copy authored in lib/content */}
                   <div className="drawer-body" dangerouslySetInnerHTML={{ __html: job.description }} />
                   <div className="cp-role-apply">
-                    <a className="btn btn-gold btn-lg" href={applyMailto(job.title)}>
-                      <span className="btn-label">Apply by email</span>
-                      <span className="btn-arrow" aria-hidden="true">↗</span>
+                    <a className="btn btn-gold btn-lg" href={`/careers?role=${job.id}#apply`}>
+                      <span className="btn-label">Apply now</span>
+                      <span className="btn-arrow" aria-hidden="true">↓</span>
                     </a>
                   </div>
                 </details>
@@ -85,20 +86,11 @@ export default function CareersPage() {
           </ul>
         </section>
 
-        <section className="sp-block wrap" aria-labelledby="cp-how">
+        <section className="sp-block wrap" id="apply" aria-labelledby="cp-how">
           <h2 className="sp-h2" id="cp-how">
-            How to apply
+            Apply
           </h2>
-          <div className="cp-apply">
-            <p>
-              We only accept applications by email, at <a href={`mailto:${CONTACT.careers}`}>{CONTACT.careers}</a>.
-            </p>
-            <ol>
-              <li>Put the role you&apos;re applying for in the subject line.</li>
-              <li>Attach your CV.</li>
-              <li>Add a line or two on what you&apos;ve built.</li>
-            </ol>
-          </div>
+          <ApplyForm roles={OPEN_JOBS.map((j) => ({ id: j.id, title: j.title }))} />
         </section>
       </main>
       <Footer />

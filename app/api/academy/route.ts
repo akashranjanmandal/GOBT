@@ -21,6 +21,8 @@ export async function POST(req: Request) {
       course: String(body.course ?? ""),
       location: String(body.location ?? ""),
     };
+    /* a parent or guardian must agree (the form requires the tick) */
+    if (body.consent !== true) return NextResponse.json({ error: "Consent required" }, { status: 400 });
     if (Object.keys(validateAcademy(form)).length) {
       return NextResponse.json({ error: "Invalid form" }, { status: 400 });
     }

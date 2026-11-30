@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useReportWebVitals } from "next/web-vitals";
+import { useConsent } from "@/lib/consent";
 
 /* GOBT's own analytics tracker: page views, time on page, scroll depth and
    the clicks that matter (WhatsApp, call, email, outbound links, forms).
@@ -69,6 +70,8 @@ const untracked = (path: string) => /^\/(referral\/admin|api\/)/.test(path);
 export default function SiteTracker() {
   const pathname = usePathname();
   const search = useSearchParams();
+  /* nothing is stored or sent until the visitor accepts analytics */
+  const allowed = useConsent() === "all";
   /* the page view the browser loaded first: Core Web Vitals belong to it */
   const firstView = useRef<{ pv: string; v: string; s: string } | null>(null);
   useReportWebVitals((metric) => {
@@ -88,7 +91,7 @@ export default function SiteTracker() {
   };
 
   useEffect(() => {
-    if (!pathname || untracked(pathname)) return;
+    if (!allowed || !pathname || untracked(pathname)) return;
     const q = search?.toString() ?? "";
     const { v, s, nv, ns } = ids();
     const pv = rid();
@@ -113,9 +116,10 @@ export default function SiteTracker() {
     prevPath.current = pathname;
     return () => flush();
      
-  }, [pathname, search]);
+  }, [pathname, search, allowed]);
 
   useEffect(() => {
+    if (!allowed) return;
     const onScroll = () => {
       const cur = view.current;
       if (!cur) return;
@@ -180,7 +184,7 @@ export default function SiteTracker() {
       window.removeEventListener("pagehide", flush);
     };
      
-  }, []);
+  }, [allowed]);
 
   return null;
 }

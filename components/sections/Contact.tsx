@@ -253,6 +253,9 @@ export default function Contact() {
                 <span className="btn-arrow" aria-hidden="true">↗</span>
                 <span className="cf-progress" aria-hidden="true" />
               </button>
+              <p className="cf-legal">
+                We use your details only to reply to you. See our <a href="/privacy">Privacy Policy</a>.
+              </p>
             </form>
           )}
         </div>

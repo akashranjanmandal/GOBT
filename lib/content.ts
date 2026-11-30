@@ -423,151 +423,128 @@ export type Job = {
   hidden?: boolean;
 };
 
+/* how every internship works — shown under each role */
+const INTERNSHIP_TERMS = `
+      <h4>How the internship works</h4>
+      <ul>
+        <li><strong>Duration:</strong> 6 months, fully work from home.</li>
+        <li><strong>First 2 months (probation):</strong> a free, unpaid internship while you learn our stack and work on real tasks.</li>
+        <li><strong>Evaluation:</strong> at the end of month 2 we review your work. Interns who perform well are converted to a <strong>paid internship</strong> for the remaining 4 months.</li>
+        <li><strong>Who can apply:</strong> final-year and pre-final-year students (B.Tech / B.E., BCA / MCA, B.Sc / M.Sc or similar).</li>
+        <li><strong>Certificate:</strong> an internship certificate on completion, verifiable at gobt.in/certificates.</li>
+      </ul>
+
+      <h4>How to apply</h4>
+      <p>Use the application form on this page: your details, college and year, project links and your resume as a PDF.</p>
+`;
+
 export const JOBS: Job[] = [
   {
-    id: "sde",
-    title: "Software Developer",
-    experience: "0–2 Years",
-    type: "Contract (1.5 Yrs)",
-    location: "On-site / Hybrid",
+    id: "flutter-intern",
+    title: "Flutter App Developer Intern",
+    experience: "Final / pre-final year",
+    type: "Internship · 6 months",
+    location: "Work from home",
     description: `
-      <p>GOBT (Group Of Blooming Technicians) is seeking a motivated and technically sound Software Developer to join our growing engineering team on a 1.5-year contract basis. This role is ideal for freshers or early-career developers (0–2 years of experience) with strong programming fundamentals, sharp logical reasoning, and a passion for building scalable, microservice-based backend systems. The candidate will work closely with senior engineers on real-world product development, cloud infrastructure, and database-driven applications.</p>
+      <p>Build real Android and iOS apps for GOBT's clients with Flutter: e-commerce, delivery and business apps that people use every day. You'll work with our developers on screens, APIs and releases, and learn how a production app is built and shipped.</p>
 
-      <h4>Technical Requirements</h4>
+      <h4>What you'll work with</h4>
       <ul>
-        <li><strong>Go (Golang) — Highly Preferred:</strong> Strong understanding of Go's concurrency model, goroutines, channels, and idiomatic Go patterns. Proficiency in building RESTful APIs and microservices using Go.</li>
-        <li><strong>JavaScript:</strong> Working knowledge of modern JavaScript (ES6+), including asynchronous programming, event-driven patterns, and modular code structure.</li>
-        <li><strong>Backend & Runtime:</strong> Familiarity with Node.js for server-side scripting, API development, and integration.</li>
-        <li><strong>System Architecture:</strong> Basic understanding of system architecture principles. Exposure to microservice-based architecture.</li>
-        <li><strong>Databases:</strong> Proficiency in SQL (PostgreSQL, MySQL) and awareness of NoSQL (MongoDB, Redis). Sound knowledge of DBMS concepts.</li>
-        <li><strong>Cloud Platforms:</strong> Working knowledge of AWS (EC2, S3, RDS) or Microsoft Azure.</li>
-        <li><strong>Reasoning & Problem-Solving:</strong> Demonstrated ability to think critically, break down complex problems, and engineer efficient solutions.</li>
+        <li><strong>Flutter &amp; Dart:</strong> widgets, layouts, navigation and responsive UI.</li>
+        <li><strong>State management:</strong> Provider, Riverpod or Bloc.</li>
+        <li><strong>APIs &amp; data:</strong> REST APIs, JSON, Firebase (auth, Firestore, push notifications).</li>
+        <li><strong>Tools:</strong> Git, Android Studio / VS Code, testing on real devices.</li>
       </ul>
 
-      <h4>Key Responsibilities</h4>
+      <h4>What you'll do</h4>
       <ul>
-        <li>Design, develop, test, and maintain backend services and APIs in Go and/or Node.js.</li>
-        <li>Contribute to microservice architecture decisions and implementation.</li>
-        <li>Write optimized SQL/NoSQL queries and manage database schemas.</li>
-        <li>Deploy and manage services on cloud infrastructure; assist in monitoring and troubleshooting.</li>
-        <li>Participate in code reviews, technical discussions, and sprint planning.</li>
+        <li>Turn UI designs into clean, reusable Flutter screens.</li>
+        <li>Connect apps to backends, payment gateways and maps.</li>
+        <li>Fix bugs, test on Android and iOS, and help prepare Play Store / App Store builds.</li>
       </ul>
-
-      <h4>What We Look For</h4>
-      <ul>
-        <li>Exceptional logical reasoning, mathematical aptitude, and creative problem-solving ability.</li>
-        <li>A learner's mindset — proactive in upskilling.</li>
-        <li>Ability to work independently and collaboratively within an agile team.</li>
-        <li>Clear verbal and written communication skills.</li>
-      </ul>
-    `,
+${INTERNSHIP_TERMS}`,
   },
   {
-    id: "sales",
-    title: "Sales Executive (B2B IT Solutions)",
-    experience: "0–2 Years",
-    type: "Full-Time",
-    location: "On-site / Hybrid",
+    id: "fullstack-intern",
+    title: "Full Stack Developer Intern",
+    experience: "Final / pre-final year",
+    type: "Internship · 6 months",
+    location: "Work from home",
     description: `
-      <p>GOBT is looking for a dynamic and results-driven Sales Executive to expand our B2B client base. We engineer high-end digital products, and we need someone who can articulate our technical value proposition to modern businesses. If you are a fresher or early-career professional with excellent communication skills, a knack for negotiation, and a passion for technology sales, this role is perfect for you.</p>
+      <p>Work on websites, admin panels and backends for GOBT and our clients, from the user interface to the database. You'll ship features that go live on real products.</p>
 
-      <h4>Key Responsibilities</h4>
+      <h4>What you'll work with</h4>
       <ul>
-        <li><strong>Lead Generation:</strong> Identify and prospect potential B2B clients through cold calling, networking, and digital outreach.</li>
-        <li><strong>Client Engagement:</strong> Conduct meetings and product demonstrations to understand client needs and present GOBT's solutions.</li>
-        <li><strong>Sales Pipeline:</strong> Manage the end-to-end sales cycle from initial contact to negotiation and closing.</li>
-        <li><strong>Market Research:</strong> Analyze market trends, competitor offerings, and identify new business opportunities.</li>
-        <li><strong>Relationship Management:</strong> Build and maintain strong, long-lasting relationships with key decision-makers.</li>
+        <li><strong>Frontend:</strong> HTML, CSS, JavaScript / TypeScript, React and Next.js.</li>
+        <li><strong>Backend:</strong> Node.js (Go is a plus), REST APIs, authentication.</li>
+        <li><strong>Databases:</strong> SQL (PostgreSQL / MySQL / SQLite) and basics of MongoDB or Redis.</li>
+        <li><strong>Tools:</strong> Git, deployment on platforms like Netlify, Vercel or AWS.</li>
       </ul>
 
-      <h4>What We Look For</h4>
+      <h4>What you'll do</h4>
       <ul>
-        <li><strong>Communication:</strong> Exceptional verbal and written communication skills, with the ability to pitch technical products clearly to non-technical stakeholders.</li>
-        <li><strong>Drive & Ambition:</strong> Highly motivated, target-driven, and resilient mindset.</li>
-        <li><strong>Tech Savvy:</strong> An interest in software, web development, and digital solutions (technical background is a plus but not mandatory).</li>
-        <li><strong>Interpersonal Skills:</strong> Ability to build rapport quickly and negotiate effectively.</li>
+        <li>Build responsive pages, forms and dashboards.</li>
+        <li>Write APIs, database queries and integrations (payments, email, WhatsApp).</li>
+        <li>Test, debug and deploy features; take part in code reviews.</li>
       </ul>
-    `,
+${INTERNSHIP_TERMS}`,
   },
   {
-    id: "frontend",
-    title: "Frontend Developer (React/Next.js)",
-    experience: "0–2 Years",
-    type: "Contract (1.5 Yrs)",
-    location: "On-site / Hybrid",
+    id: "ai-intern",
+    title: "AI Developer Intern",
+    experience: "Final / pre-final year",
+    type: "Internship · 6 months",
+    location: "Work from home",
     description: `
-      <p>GOBT is seeking a passionate Frontend Developer to create immersive, high-performance web experiences. You will be transforming high-fidelity Figma designs into pixel-perfect React / Next.js interfaces. If you love CSS, fluid animations, and modern web architecture, this is for you.</p>
+      <p>Build AI features that solve real business problems: chatbots, document and data assistants, automation and smart search, using today's large language models and machine-learning tools.</p>
 
-      <h4>Technical Requirements</h4>
+      <h4>What you'll work with</h4>
       <ul>
-        <li><strong>React & Next.js:</strong> Strong proficiency in modern React.js and Next.js App Router paradigms.</li>
-        <li><strong>Styling Architectures:</strong> Deep understanding of modern CSS, responsive design principles, and layout mechanisms (Grid/Flexbox).</li>
-        <li><strong>Animations:</strong> Experience with Framer Motion, GSAP, or native CSS animations to bring interfaces to life.</li>
-        <li><strong>Performance:</strong> Knowledge of core web vitals, state management, and browser optimization techniques.</li>
-        <li><strong>Collaboration:</strong> Familiarity with Git, component-driven design, and working closely with UX designers.</li>
+        <li><strong>Python:</strong> clean scripting, data handling with pandas / NumPy.</li>
+        <li><strong>LLMs:</strong> APIs such as OpenAI, Claude or Gemini; prompt design and evaluation.</li>
+        <li><strong>Retrieval &amp; agents:</strong> embeddings, vector databases, RAG and tool-using agents.</li>
+        <li><strong>ML basics:</strong> scikit-learn, and PyTorch or TensorFlow for simple models.</li>
+        <li><strong>Serving:</strong> FastAPI or Flask, and Git.</li>
       </ul>
 
-      <h4>Key Responsibilities</h4>
+      <h4>What you'll do</h4>
       <ul>
-        <li>Implement responsive, accessible, and highly interactive user interfaces from scratch.</li>
-        <li>Collaborate with backend developers to integrate APIs seamlessly.</li>
-        <li>Ensure pixel-perfect translation of Figma prototypes into functional code.</li>
-        <li>Optimize applications for maximum speed, scalability, and device compatibility.</li>
+        <li>Prototype and build AI features for client projects and GOBT products.</li>
+        <li>Prepare data, test prompts and models, and measure how well they work.</li>
+        <li>Turn working prototypes into APIs other developers can use.</li>
       </ul>
-
-      <h4>What We Look For</h4>
-      <ul>
-        <li>Exceptional attention to detail and a strong eye for UI aesthetics.</li>
-        <li>A proactive learner who stays ahead of modern web standards.</li>
-        <li>Strong communication skills and a strict dedication to delivering bug-free code.</li>
-      </ul>
-    `,
+${INTERNSHIP_TERMS}`,
   },
   {
-    id: "blockchain",
-    hidden: true,
-    title: "Blockchain Developer",
-    experience: "3+ Years",
-    type: "Full-Time",
-    location: "Remote / Hybrid",
+    id: "research-intern",
+    title: "Research Intern",
+    experience: "Final / pre-final year",
+    type: "Internship · 6 months",
+    location: "Work from home",
     description: `
-      <p>We are looking for an experienced Blockchain Developer to lead our Web3 and decentralized applications initiatives. You will be responsible for designing, implementing, and supporting a distributed blockchain-based network.</p>
+      <p>Explore new technology for GOBT: AI, robotics, IoT and emerging tools. You'll study what's out there, test it hands-on, and turn your findings into clear recommendations and working prototypes.</p>
 
-      <h4>Technical Requirements</h4>
+      <h4>What you'll need</h4>
       <ul>
-        <li><strong>Solidity:</strong> Expert-level proficiency in Smart Contract development on Ethereum/EVM.</li>
-        <li><strong>Web3 Libraries:</strong> Experience with Ethers.js or Web3.js for frontend integration.</li>
-        <li><strong>Frameworks:</strong> Proficiency with Hardhat, Foundry, or Truffle.</li>
-        <li><strong>Security:</strong> Deep understanding of Smart Contract security best practices and common vulnerabilities.</li>
-        <li><strong>L2 Solutions:</strong> Experience with Layer 2 scaling solutions (Polygon, Arbitrum, Optimism).</li>
-        <li><strong>Backend Integration:</strong> Ability to connect blockchain events with traditional backend systems using Node.js/Go.</li>
+        <li><strong>Strong fundamentals</strong> in computer science, electronics or a related field.</li>
+        <li><strong>Python</strong> (or another language) for quick experiments.</li>
+        <li><strong>Reading research:</strong> comfortable with papers, documentation and technical articles.</li>
+        <li><strong>Clear writing:</strong> able to explain technical findings simply.</li>
       </ul>
 
-      <h4>Key Responsibilities</h4>
+      <h4>What you'll do</h4>
       <ul>
-        <li>Design and develop secure, audited Smart Contracts for DeFi, NFT, or DAO protocols.</li>
-        <li>Architect decentralized systems and bridge solutions.</li>
-        <li>Optimize contract gas efficiency and execution logic.</li>
-        <li>Collaborate with the security team for rigorous audits and formal verification.</li>
-        <li>Lead technical research on new EIPs and emerging blockchain protocols.</li>
+        <li>Research technologies, tools and competitors for upcoming projects.</li>
+        <li>Build small proofs of concept and benchmark different approaches.</li>
+        <li>Write short reports and present what works, what doesn't, and why.</li>
       </ul>
-
-      <h4>What We Look For</h4>
-      <ul>
-        <li>Proven track record of deploying complex protocols on Mainnet.</li>
-        <li>Strong understanding of cryptography and consensus algorithms.</li>
-        <li>Autonomous worker capable of leading technical projects from whitepaper to production.</li>
-      </ul>
-    `,
+${INTERNSHIP_TERMS}`,
   },
 ];
 
 export const OPEN_JOBS = JOBS.filter((job) => !job.hidden);
 
 /* applications are by email only */
-export const applyMailto = (title: string) =>
-  `mailto:${CONTACT.careers}?subject=${encodeURIComponent(`Application — ${title}`)}`;
-
 /* One-line descriptors and tags give each capability something to
    say when it takes the spotlight in the orbit; they are drawn from
    the stacks and outcomes already shown in the work section. */

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { openConsent } from "@/lib/consent";
 import { MARQUEE_WORDS, NAV_ITEMS, SOCIALS, CONTACT } from "@/lib/content";
 import { gsap, useGSAP, MQ_MOTION } from "@/lib/gsap";
 import { getLenis, onSectionLink, prefersReducedMotion, scrollToTarget } from "@/lib/scroll";
@@ -164,10 +165,13 @@ export default function Footer({ light = false }: { light?: boolean }) {
       </nav>
 
       <div className="wrap fb">
-        <span>Kolkata, India — {new Date().getFullYear()} GOBT Inc. All rights reserved.</span>
+        <span>Kolkata, India — © {new Date().getFullYear()} GOBT (Group Of Blooming Technicians). All rights reserved.</span>
         <div className="fb-links">
           <Link href="/privacy">Privacy Policy</Link>
           <Link href="/terms">Terms of Use</Link>
+          <button className="fb-top" onClick={openConsent}>
+            Cookie settings
+          </button>
           <button className="fb-top" onClick={() => (window.location.pathname === "/" ? scrollToTarget(0) : window.scrollTo({ top: 0, behavior: "smooth" }))}>
             Back to top ↑
           </button>

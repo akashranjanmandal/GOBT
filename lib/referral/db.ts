@@ -259,6 +259,24 @@ const SCHEMA = [
     data TEXT NOT NULL,
     checked_at INTEGER NOT NULL
   )`,
+  /* internship / job applications from gobt.in/careers (resume stored as a data URL) */
+  `CREATE TABLE IF NOT EXISTS applications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    role TEXT NOT NULL,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    phone TEXT NOT NULL,
+    college TEXT NOT NULL,
+    course TEXT NOT NULL,
+    year TEXT NOT NULL,
+    links TEXT,
+    message TEXT,
+    resume TEXT,
+    resume_name TEXT,
+    status TEXT NOT NULL DEFAULT 'new',
+    consent_at INTEGER NOT NULL,
+    created_at INTEGER NOT NULL
+  )`,
   /* small site settings, e.g. the directors' signature images */
   `CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useIsClient } from "@/lib/useIsClient";
-import { OPEN_JOBS, applyMailto, type Job } from "@/lib/content";
+import { OPEN_JOBS, type Job } from "@/lib/content";
 import { lockScroll } from "@/lib/scroll";
 import SectionHead from "@/components/ui/SectionHead";
 import { IconArrow } from "@/components/ui/icons";
@@ -55,13 +55,13 @@ function Drawer({ job, onClose }: { job: Job | null; onClose: () => void }) {
             <footer className="drawer-foot">
               <a
                 className="btn btn-gold btn-lg"
-                href={applyMailto(shown.title)}
+                href={`/careers?role=${shown.id}#apply`}
                 data-magnetic
               >
                 <span className="btn-label">Apply now</span>
-                <span className="btn-arrow" aria-hidden="true">↗</span>
+                <span className="btn-arrow" aria-hidden="true">→</span>
               </a>
-              <span className="drawer-foot-note">Send your CV and a line on what you&apos;ve built.</span>
+              <span className="drawer-foot-note">Apply online with your resume (PDF).</span>
             </footer>
           </>
         )}
@@ -85,9 +85,9 @@ export default function Careers() {
       <div className="rest-fx" data-fx="ring" data-fx-opacity="0" aria-hidden="true" />
       <div className="wrap">
         <div className="careers-head">
-          <SectionHead title="We’re *hiring.*" lede="Join a small team building deep-tech products for real businesses." />
+          <SectionHead title="We’re hiring *interns.*" lede="6-month work-from-home internships for final & pre-final year students. Free for the first 2 months, then paid for those who perform well." />
           <span className="careers-badge" data-reveal="fade">
-            {OPEN_JOBS.length} open roles
+            {OPEN_JOBS.length} internships
           </span>
         </div>
 

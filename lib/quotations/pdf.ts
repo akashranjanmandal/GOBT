@@ -733,28 +733,66 @@ function drawDoc(w: Writer, q: QuoteData, t: ReturnType<typeof computeQuote>, do
 
 export type MarkImages = Record<string, { data: Buffer; type: "image/png" | "image/jpeg" }>;
 
-export async function renderQuotePdf(input: { quoteNo: string; data: QuoteData; draft?: boolean; marks?: MarkImages }) {
-  const q = input.data;
-  const t = computeQuote(q);
+/* a blank GOBT letterhead document, with fonts, artwork and any signature/stamp images */
+async function letterhead(title: string, subject: string, marks?: MarkImages) {
   const r = loadRaw();
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
-  doc.setTitle(`Quotation ${input.quoteNo}`);
+  doc.setTitle(title);
   doc.setAuthor("Group of Blooming Technicians (GOBT)");
-  doc.setSubject(quoteSubject(q));
+  doc.setSubject(subject);
   doc.setCreator("GOBT");
   const img: Record<string, PDFImage> = {};
   for (const [k, data] of Object.entries(r.images)) img[k] = await doc.embedPng(data);
-  for (const [id, m] of Object.entries(input.marks ?? {})) {
+  for (const [id, m] of Object.entries(marks ?? {})) {
     try {
       img[`mark:${id}`] = m.type === "image/jpeg" ? await doc.embedJpg(m.data) : await doc.embedPng(m.data);
     } catch {
       /* a broken upload is skipped rather than failing the whole PDF */
     }
   }
-
   const w = new Writer(doc, r, img);
   await w.init();
+  return { doc, w };
+}
+
+/* a plain letter on the letterhead (e.g. an internship offer); **bold** and "Label: text" points supported */
+export async function renderLetterPdf(input: {
+  ref: string;
+  date: string;
+  title: string;
+  to: string[];
+  subject: string;
+  salutation: string;
+  paragraphs: string[];
+  points: string[];
+  closing: string[];
+  sign: QuoteSign;
+  marks?: MarkImages;
+}) {
+  const { doc, w } = await letterhead(input.title, input.subject, input.marks);
+  w.newPage();
+  const d = quoteDateParts(input.date);
+  w.paragraph([{ t: "Ref. No.: ", b: true }, { t: input.ref }], { after: 0 });
+  w.y -= SIZE * LH;
+  w.paragraph([{ t: "Date: ", b: true }, { t: d.day }, { t: d.suffix, sup: true }, { t: d.rest }], { align: "right", after: 12 });
+  w.paragraph([{ t: input.title, b: true, u: true }], { align: "center", size: 12, after: 12 });
+  w.paragraph([{ t: "To,", b: true }], { after: 1 });
+  input.to.forEach((l, i, all) => w.paragraph(rich(l), { after: i === all.length - 1 ? 9 : 0 }));
+  w.paragraph([{ t: "Subject", b: true }, { t: ": " }, ...rich(input.subject)], { after: 9 });
+  w.paragraph(rich(input.salutation), { after: 6 });
+  for (const p of input.paragraphs) w.paragraph(rich(p), { align: "justify", after: 6 });
+  if (input.points.length) w.list(input.points.map(termRuns), "bullet");
+  for (const p of input.closing) w.paragraph(rich(p), { align: "justify", after: 0 });
+  w.signatory(input.sign);
+  w.pageNumbers();
+  return Buffer.from(await doc.save());
+}
+
+export async function renderQuotePdf(input: { quoteNo: string; data: QuoteData; draft?: boolean; marks?: MarkImages }) {
+  const q = input.data;
+  const t = computeQuote(q);
+  const { doc, w } = await letterhead(`Quotation ${input.quoteNo}`, quoteSubject(q), input.marks);
   /* a stamp in the corner of every page: keep the text above it */
   if (q.sign.stamp && q.sign.place === "every") w.bottom = 660;
   w.newPage();

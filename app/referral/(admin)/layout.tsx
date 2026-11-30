@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { currentAdmin } from "@/lib/referral/auth";
 import { attention } from "@/lib/referral/stats";
+import { newApplications } from "@/lib/referral/applications";
 import AdminNav from "@/components/referral/AdminNav";
 
 export const metadata: Metadata = { title: { default: "Admin", template: "%s | GOBT Referral Admin" }, robots: { index: false } };
@@ -13,10 +14,11 @@ export default async function AdminLayout({ children }: { children: ReactNode })
   const admin = await currentAdmin();
   if (!admin) return <div className="ad ad-bare">{children}</div>;
 
-  const a = await attention();
+  const [a, apps] = await Promise.all([attention(), newApplications()]);
   const badges = {
     "/referral/admin/leads": a.newLeads,
     "/referral/admin/money": a.pendingCommissions + a.redemptionRequests,
+    "/referral/admin/applications": apps,
   };
 
   return (

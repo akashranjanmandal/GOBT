@@ -44,7 +44,7 @@ export const GUIDE_STOPS: {
   { id: "estimate", anchor: ".sh-title", shape: "squircle", face: "curious", text: "Play with these to guess your project's timeline, then tap “Get a custom quote”!" },
   { id: "voices", anchor: ".sh-title", shape: "cloud", face: "love", text: "Psst… here's what our clients say about us. Use the arrows to read more." },
   { id: "team", anchor: ".sh-title", shape: "round", face: "cat", text: "Meet my humans! These are the people who'll build your project." },
-  { id: "careers", anchor: ".sh-title", shape: "flower", face: "star", text: "We're hiring! Tap a role if you'd like to join the team." },
+  { id: "careers", anchor: ".sh-title", shape: "flower", face: "star", text: "We're hiring interns! Tap a role to see how the 6-month internship works." },
   { id: "faq", anchor: ".sh-title", shape: "bean", face: "curious", text: "Got questions? Tap any one and the answer pops open." },
   { id: "contact", anchor: ".cf", place: "above", shape: "drop", face: "happy", text: "Last stop! Tell us about your project. I'll help if anything isn't quite right." },
 ];

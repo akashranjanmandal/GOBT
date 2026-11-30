@@ -51,12 +51,19 @@ export default function AcademyForm() {
       document.getElementById(`af-${first === "whatsapp" && sameWa ? "mobile" : first}`)?.focus();
       return;
     }
+    const formEl = e.currentTarget as HTMLFormElement;
+    const consent = formEl.elements.namedItem("consent") as HTMLInputElement | null;
+    if (consent && !consent.checked) {
+      consent.focus();
+      consent.reportValidity();
+      return;
+    }
     setPhase("sending");
     try {
       const res = await fetch("/api/academy", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, website }),
+        body: JSON.stringify({ ...data, website, consent: true }),
       });
       setPhase(res.ok ? "sent" : "error");
       if (res.ok) {
@@ -208,6 +215,18 @@ export default function AcademyForm() {
         </div>
         <p>You don&apos;t pay anything online. We&apos;ll confirm the fees with you on the phone.</p>
       </div>
+
+      {/* children's details need a parent's consent (DPDP Act 2023) */}
+      <label className="af2-consent">
+        <input type="checkbox" name="consent" required />
+        <span>
+          I am the student&apos;s parent or guardian, and I agree that GOBT may use these details to process this admission and contact me, as described in the{" "}
+          <a href="/privacy" target="_blank" rel="noopener noreferrer">
+            Privacy Policy
+          </a>
+          .
+        </span>
+      </label>
 
       {phase === "error" && (
         <p className="af2-fail" role="alert">

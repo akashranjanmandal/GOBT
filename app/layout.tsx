@@ -6,6 +6,7 @@ import { KEYWORDS, SITE } from "@/lib/seo";
 import { Suspense } from "react";
 import Analytics from "@/components/Analytics";
 import SiteTracker from "@/components/analytics/SiteTracker";
+import CookieConsent from "@/components/CookieConsent";
 
 const display = Unbounded({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
@@ -86,6 +87,7 @@ export default function RootLayout({
         <Suspense fallback={null}>
           <SiteTracker />
         </Suspense>
+        <CookieConsent />
       </body>
     </html>
   );

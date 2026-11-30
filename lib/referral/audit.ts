@@ -14,6 +14,7 @@ export const AUDIT_GROUPS: { id: string; label: string }[] = [
   { id: "lead", label: "Leads" },
   { id: "money", label: "Payouts" },
   { id: "referrer", label: "Referrers" },
+  { id: "applications", label: "Applications" },
   { id: "account", label: "Accounts" },
 ];
 

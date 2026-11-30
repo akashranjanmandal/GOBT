@@ -6182,3 +6182,67 @@ html.is-locked .gd-trail {
 
   .gd-trail { display: none; }
 }
+
+/* ── internship application form (/careers#apply) ── */
+#apply { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+.ap-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem 1.2rem; max-width: 860px; }
+.ap-wide { grid-column: 1 / -1; }
+.ap-field { display: grid; gap: 0.4rem; font-size: 0.85rem; color: var(--ink-2); }
+.ap-field input, .ap-field select, .ap-field textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+.ap-field select option { background: #111; }
+.ap-field input:focus-visible, .ap-field select:focus-visible, .ap-field textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ap-field input[type="file"] { padding: 0.6rem; }
+.ap-check { display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.85rem; color: var(--ink-2); line-height: 1.5; }
+.ap-check input { margin-top: 0.25rem; width: 1.1rem; height: 1.1rem; accent-color: var(--gold); flex: none; }
+.ap-check a { color: var(--gold); }
+.ap-error { margin: 0; color: var(--red); }
+.ap-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ap-form .btn { justify-self: start; }
+.ap-done { max-width: 640px; padding: 1.4rem 1.5rem; border: 1px solid var(--line-2); border-radius: 6px; background: var(--panel); }
+.ap-done h3 { margin: 0 0 0.4rem; color: var(--gold); }
+.ap-done p { margin: 0; color: var(--ink-2); }
+
+/* ── cookie choice ── */
+.ck {
+  position: fixed;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 90;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1.2rem;
+  width: min(760px, calc(100vw - 2rem));
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line-2);
+  border-radius: 8px;
+  background: rgba(10, 8, 6, 0.96);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.6);
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+.ck p { flex: 1 1 320px; margin: 0; }
+.ck a { color: var(--gold); }
+.ck-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+/* consent lines under forms */
+.af2-consent { display: flex; gap: 0.6rem; align-items: flex-start; margin: 0.4rem 0 0.8rem; font-size: 0.85rem; line-height: 1.5; }
+.af2-consent input { margin-top: 0.2rem; width: 1.1rem; height: 1.1rem; flex: none; }
+.af2-consent a, .cf-legal a { color: inherit; text-decoration: underline; }
+.cf-legal { margin: 0.8rem 0 0; font-size: 0.78rem; color: var(--ink-3); }
+
+.legal h3 { margin: 1.4rem 0 0.4rem; font-size: 1rem; color: var(--ink); }
+.legal table { width: 100%; margin: 0.8rem 0 1.2rem; border-collapse: collapse; font-size: 0.85rem; display: block; overflow-x: auto; }
+.legal th, .legal td { padding: 0.55rem 0.7rem; border: 1px solid var(--line-2); text-align: left; vertical-align: top; color: var(--ink-2); }
+.legal th { color: var(--ink); }
