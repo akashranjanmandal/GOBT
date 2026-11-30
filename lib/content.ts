@@ -496,22 +496,24 @@ ${INTERNSHIP_TERMS}`,
     type: "Internship · 6 months",
     location: "Work from home",
     description: `
-      <p>Build AI features that solve real business problems: chatbots, document and data assistants, automation and smart search, using today's large language models and machine-learning tools.</p>
+      <p>Join GOBT's in-house AI team building our own RAG-based LLM systems: open-source models we run, fine-tune and serve ourselves, connected to company documents and data, with no dependence on third-party AI APIs.</p>
 
       <h4>What you'll work with</h4>
       <ul>
         <li><strong>Python:</strong> clean scripting, data handling with pandas / NumPy.</li>
-        <li><strong>LLMs:</strong> APIs such as OpenAI, Claude or Gemini; prompt design and evaluation.</li>
-        <li><strong>Retrieval &amp; agents:</strong> embeddings, vector databases, RAG and tool-using agents.</li>
-        <li><strong>ML basics:</strong> scikit-learn, and PyTorch or TensorFlow for simple models.</li>
-        <li><strong>Serving:</strong> FastAPI or Flask, and Git.</li>
+        <li><strong>Open-source LLMs:</strong> running models such as Llama, Mistral or Qwen locally with Hugging Face Transformers, Ollama, llama.cpp or vLLM; quantisation for our own hardware.</li>
+        <li><strong>RAG pipelines:</strong> document parsing and chunking, embedding models, vector databases (FAISS, Chroma, Qdrant or pgvector), retrieval and re-ranking.</li>
+        <li><strong>Fine-tuning:</strong> LoRA / QLoRA with PyTorch, preparing training datasets.</li>
+        <li><strong>Evaluation:</strong> measuring answer accuracy, retrieval quality and hallucinations.</li>
+        <li><strong>Serving:</strong> FastAPI, Docker and Git.</li>
       </ul>
 
       <h4>What you'll do</h4>
       <ul>
-        <li>Prototype and build AI features for client projects and GOBT products.</li>
-        <li>Prepare data, test prompts and models, and measure how well they work.</li>
-        <li>Turn working prototypes into APIs other developers can use.</li>
+        <li>Build and improve GOBT's in-house RAG system end to end, from ingesting documents to answering questions.</li>
+        <li>Run, compare and fine-tune open-source models on our own infrastructure.</li>
+        <li>Test retrieval and answers, fix weak spots, and track quality over time.</li>
+        <li>Package what works as internal services other developers can use.</li>
       </ul>
 ${INTERNSHIP_TERMS}`,
   },
