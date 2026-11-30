@@ -8,13 +8,13 @@ import ApplyForm from "@/components/careers/ApplyForm";
 import { IconArrow } from "@/components/ui/icons";
 
 const TITLE = "Careers — Software & AI Internships (Work from Home)";
-const DESCRIPTION = `6-month work-from-home internships at GOBT, a DPIIT-recognised deep-tech company in Kolkata, for final and pre-final year students: ${OPEN_JOBS.map((j) => j.title).join(", ")}. Paid after a 2-month probation. Apply online.`;
+const DESCRIPTION = "Work-from-home Flutter, full stack, AI and research internships at GOBT, Kolkata, for final and pre-final year students. Paid after 2 months. Apply online.";
 
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/careers" },
-  openGraph: { type: "website", locale: "en_IN", url: "/careers", siteName: SITE.name, title: TITLE, description: DESCRIPTION },
+  openGraph: { type: "website", locale: "en_IN", url: "/careers", siteName: SITE.name, title: TITLE, description: DESCRIPTION, images: ["/opengraph-image"] },
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 

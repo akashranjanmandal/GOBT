@@ -6,6 +6,7 @@ import { CLIENTS, TESTIMONIALS, WORKS } from "@/lib/content";
 import { SITE, jsonLd, serviceForTag, servicePath, workPath, workSlug } from "@/lib/seo";
 import Nav from "@/components/ui/Nav";
 import Footer from "@/components/sections/Footer";
+import Contact from "@/components/sections/Contact";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -24,7 +25,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const work = findWork(slug);
   if (!work) return {};
   const title = `${work.title} — ${work.tag} Case Study`;
-  const description = `${work.desc} Built by GOBT, a software development company in Kolkata, India.`;
+  /* aim for ~120–160 characters whatever the length of the project summary */
+  const long = `${work.desc} Built by GOBT, a software development company in Kolkata, India.`;
+  const description = long.length <= 160 ? (long.length >= 110 ? long : `${long} See the result and tech stack.`) : work.desc.length <= 160 ? work.desc : `${work.desc.slice(0, 157).replace(/\s+\S*$/, "")}…`;
   const url = workPath(work.title);
   const images = [{ url: work.image, alt: `${work.title} — ${work.tag} by GOBT` }];
   return {
@@ -179,14 +182,7 @@ export default async function WorkPage({ params }: Props) {
           </ul>
         </section>
 
-        <section className="sp-cta wrap">
-          <h2 className="sp-h2">Want results like {work.title}?</h2>
-          <p>Tell us what you&apos;re building — we reply within 24 hours with next steps.</p>
-          <Link href="/#contact" className="btn btn-gold btn-lg">
-            <span className="btn-label">Start a project</span>
-            <span className="btn-arrow" aria-hidden="true">↗</span>
-          </Link>
-        </section>
+        <Contact />
       </main>
       <Footer />
     </>

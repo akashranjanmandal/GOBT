@@ -91,8 +91,8 @@ export default function Why() {
             </div>
           ))}
 
-          <div className="why-score" aria-live="polite">
-            <div className="why-score-item">
+          <div className="why-score" role="row" aria-live="polite">
+            <div className="why-score-item" role="cell">
               <span className="why-score-label">Typical agency</span>
               <span className="why-score-bar">
                 <span style={{ transform: `scaleX(${agencyScore / TOTAL})` }} />
@@ -101,7 +101,7 @@ export default function Why() {
                 {agencyScore}/{TOTAL}
               </span>
             </div>
-            <div className="why-score-item is-gobt">
+            <div className="why-score-item is-gobt" role="cell">
               <span className="why-score-label">GOBT</span>
               <span className="why-score-bar">
                 <span style={{ transform: `scaleX(${gobtScore / TOTAL})` }} />

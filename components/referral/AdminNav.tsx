@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 
 const LINKS = [
   { href: "/referral/admin", label: "Overview", icon: "◎" },
+  { href: "/referral/admin/enquiries", label: "Enquiries", icon: "☎" },
   { href: "/referral/admin/analytics", label: "Website", icon: "◔" },
   { href: "/referral/admin/referrers", label: "Referrers", icon: "☺" },
   { href: "/referral/admin/leads", label: "Leads", icon: "✉" },

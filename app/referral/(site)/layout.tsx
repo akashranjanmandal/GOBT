@@ -53,7 +53,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
           <Link href="/">gobt.in</Link>
           <Link href="/referral/terms">Program rules</Link>
           <Link href="/privacy">Privacy</Link>
-          <Link href="/#contact">Contact</Link>
+          <Link href="/contact">Contact</Link>
         </nav>
       </footer>
     </div>

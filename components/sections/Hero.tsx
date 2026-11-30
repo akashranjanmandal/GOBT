@@ -45,7 +45,7 @@ export default function Hero() {
       mm.add(MQ_MOTION, () => {
         const splits = gsap.utils
           .toArray<HTMLElement>(".ht-split")
-          .map((el) => SplitText.create(el, { type: "chars", charsClass: "ht-char" }));
+          .map((el) => SplitText.create(el, { type: "chars", charsClass: "ht-char", aria: "hidden" }));
 
         const counters = gsap.utils.toArray<HTMLElement>(".hero-stat-num");
         const tl = gsap.timeline({ paused: true });
@@ -55,7 +55,8 @@ export default function Hero() {
           .from(splits[0]?.chars ?? [], { yPercent: 125, rotate: 10, duration: 1.3, ease: "expo.out", stagger: 0.028 }, 0.15)
           .from(".ht-gold", { yPercent: 125, duration: 1.4, ease: "expo.out" }, 0.32)
           .from(splits[1]?.chars ?? [], { yPercent: 125, rotate: 10, duration: 1.3, ease: "expo.out", stagger: 0.022 }, 0.42)
-          .from(".hero-lede", { autoAlpha: 0, y: 30, duration: 1.1, ease: "expo.out" }, 0.75)
+          /* the largest text on load (LCP): it moves in but is never hidden, so it counts as painted at once */
+          .from(".hero-lede", { y: 30, duration: 1.1, ease: "expo.out" }, 0.75)
           .from(".hero-chip", { autoAlpha: 0, y: 14, duration: 0.8, ease: "expo.out", stagger: 0.05 }, 0.85)
           .from(".hero-ctas > *", { autoAlpha: 0, y: 22, duration: 0.9, ease: "expo.out", stagger: 0.08 }, 0.95)
           .from(".hero-stat", { autoAlpha: 0, y: 36, duration: 1, ease: "expo.out", stagger: 0.08 }, 1.05);

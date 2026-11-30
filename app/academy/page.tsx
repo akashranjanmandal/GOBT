@@ -10,7 +10,7 @@ import "./academy.css";
 
 const TITLE = "Robotics & AI Classes for Kids in Falta | GOBT Robotics & AI Academy";
 const DESCRIPTION =
-  "Hands-on robotics, Arduino, Python, AI and IoT courses for children from LKG to Class 12 in Falta, Dighirpar and Sarisha. Courses from ₹999. Admission open, register online.";
+  "Robotics, Arduino, Python, AI and IoT courses for kids from LKG to Class 12 in Falta, Dighirpar and Sarisha. Courses from ₹999. Register online.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

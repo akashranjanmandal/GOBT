@@ -6,6 +6,7 @@ import { COMPARE_ROWS, PROCESS_STEPS, WORKS } from "@/lib/content";
 import { SERVICE_PAGES, SITE, faqLd, jsonLd, servicePath, workPath } from "@/lib/seo";
 import Nav from "@/components/ui/Nav";
 import Footer from "@/components/sections/Footer";
+import Contact from "@/components/sections/Contact";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -80,7 +81,7 @@ export default async function ServicePage({ params }: Props) {
           <h1 className="sp-title">{page.h1}</h1>
           <p className="sp-lede">{page.lede}</p>
           <div className="sp-ctas">
-            <Link href="/#contact" className="btn btn-gold btn-lg">
+            <Link href="#contact" className="btn btn-gold btn-lg">
               <span className="btn-label">Start a project</span>
               <span className="btn-arrow" aria-hidden="true">↗</span>
             </Link>
@@ -184,14 +185,7 @@ export default async function ServicePage({ params }: Props) {
           </ul>
         </section>
 
-        <section className="sp-cta wrap">
-          <h2 className="sp-h2">Ready to start your {page.name.toLowerCase()} project?</h2>
-          <p>Tell us what you&apos;re building — we reply within 24 hours with next steps.</p>
-          <Link href="/#contact" className="btn btn-gold btn-lg">
-            <span className="btn-label">Talk to GOBT</span>
-            <span className="btn-arrow" aria-hidden="true">↗</span>
-          </Link>
-        </section>
+        <Contact />
       </main>
       <Footer />
     </>

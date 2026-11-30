@@ -36,7 +36,7 @@ export default function Testimonials() {
   useGSAP(
     () => {
       if (prefersReducedMotion() || !quoteRef.current) return;
-      const split = SplitText.create(quoteRef.current, { type: "words", wordsClass: "tq-word" });
+      const split = SplitText.create(quoteRef.current, { type: "words", wordsClass: "tq-word", aria: "hidden" });
       gsap.from(split.words, {
         autoAlpha: 0,
         y: 16,

@@ -66,7 +66,7 @@ export default function Services() {
         });
       });
       mm.add(MQ_MOTION, () => {
-        const split = SplitText.create(".manifesto-text", { type: "words", wordsClass: "mf-word" });
+        const split = SplitText.create(".manifesto-text", { type: "words", wordsClass: "mf-word", aria: "hidden" });
         gsap.fromTo(
           split.words,
           { opacity: 0.12 },

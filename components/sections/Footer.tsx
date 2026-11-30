@@ -103,7 +103,7 @@ export default function Footer({ light = false }: { light?: boolean }) {
       <div className="wrap fc">
         <p className="fc-title" data-reveal="lines" dangerouslySetInnerHTML={{ __html: markup("Have a project in mind? *Let’s make it real.*") }} />
         <Link
-          href="/#contact"
+          href="/contact"
           className="btn btn-gold btn-lg"
           data-magnetic
           onClick={(e) => onSectionLink(e, "#contact")}
@@ -141,6 +141,9 @@ export default function Footer({ light = false }: { light?: boolean }) {
                 {item.label}
               </Link>
             ))}
+            <Link href="/about">About</Link>
+            <Link href="/contact">Contact</Link>
+            <Link href="/hire-developers">Hire developers</Link>
             <Link href="/academy">Academy</Link>
             <Link href="/referral">Refer &amp; earn</Link>
             <Link href="/certificates">Certificates</Link>

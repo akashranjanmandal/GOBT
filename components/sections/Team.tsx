@@ -72,7 +72,7 @@ export default function Team() {
                 <canvas className="idc-canvas" />
                 {/* shown only if WebGL is unavailable */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="idc-fallback" src={m.photo ?? "/logo.png"} alt="" loading="lazy" />
+                <img className="idc-fallback" src={m.photo ?? "/logo.png"} alt={`${m.name}, ${m.title} at GOBT`} loading="lazy" />
               </div>
               <div className="idc-info">
                 <h3 className="idc-name">{m.name}</h3>

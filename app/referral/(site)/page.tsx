@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: { absolute: "GOBT Referral Program — Earn 5% for Every Client You Refer" },
   description: DESCRIPTION,
   alternates: { canonical: "/referral" },
-  openGraph: { type: "website", locale: "en_IN", url: "/referral", siteName: SITE.name, title: "GOBT Referral Program", description: DESCRIPTION },
+  openGraph: { type: "website", locale: "en_IN", url: "/referral", siteName: SITE.name, title: "GOBT Referral Program", description: DESCRIPTION, images: ["/opengraph-image"] },
 };
 
 const { commissionPercent: pct, pointsPerCustomer: ppc, redeemBlock, rupeesPerBlock, limits, leadLockDays } = REFERRAL;

@@ -24,6 +24,14 @@ export default function Experience({ children }: { children: ReactNode }) {
   const loaderRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [booted, setBooted] = useState(false);
+  /* the WebGL background is decoration: build it only once the page is shown and the browser is idle */
+  const [fxReady, setFxReady] = useState(false);
+  useEffect(() => {
+    if (!booted) return;
+    const ric = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
+    const id = ric(() => setFxReady(true), { timeout: 3000 });
+    return () => (window.cancelIdleCallback ?? window.clearTimeout)(id);
+  }, [booted]);
 
   /* Smooth scroll — paused until the loader has gone */
   useEffect(() => {
@@ -83,14 +91,11 @@ export default function Experience({ children }: { children: ReactNode }) {
     }
 
     const fx = createLogoLoader(canvas, { reduced, small: window.innerWidth < 700 });
-    const minTime = reduced ? 0.3 : seen ? 1.1 : 2.0;
-    const pageReady = new Promise<void>((resolve) => {
-      if (document.readyState === "complete") resolve();
-      else window.addEventListener("load", () => resolve(), { once: true });
-    });
+    /* short on purpose: every second here is a visitor waiting to see the offer */
+    const minTime = reduced ? 0.3 : seen ? 0.8 : 1.2;
     const settled = Promise.race([
-      Promise.all([pageReady, document.fonts?.ready ?? Promise.resolve(), fx.ready]),
-      new Promise((r) => setTimeout(r, 4500)),
+      Promise.all([document.fonts?.ready ?? Promise.resolve(), fx.ready]),
+      new Promise((r) => setTimeout(r, 2500)),
     ]);
 
     let cancelled = false;
@@ -134,6 +139,7 @@ export default function Experience({ children }: { children: ReactNode }) {
       gsap.utils.toArray<HTMLElement>("[data-reveal='lines']").forEach((el) => {
         SplitText.create(el, {
           type: "lines",
+          aria: "hidden",
           mask: "lines",
           autoSplit: true,
           linesClass: "split-line",
@@ -204,7 +210,7 @@ export default function Experience({ children }: { children: ReactNode }) {
       </noscript>
 
       <div className="bg-layer" aria-hidden="true" />
-      <ParticleField />
+      {fxReady && <ParticleField />}
       <Nav />
       <main id="main">{children}</main>
       <Hud />

@@ -45,6 +45,11 @@ export async function listApplications(opts: { role?: string; status?: string })
   }));
 }
 
+export async function newEnquiries() {
+  const c = await db();
+  return Number((await c.execute("SELECT COUNT(*) n FROM enquiries WHERE status = 'new'")).rows[0].n);
+}
+
 export async function newApplications() {
   const c = await db();
   return Number((await c.execute("SELECT COUNT(*) n FROM applications WHERE status = 'new'")).rows[0].n);

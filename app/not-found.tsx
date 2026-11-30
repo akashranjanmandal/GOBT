@@ -20,7 +20,7 @@ export default function NotFound() {
             <Link href="/" className="btn btn-gold btn-lg">
               <span className="btn-label">Back to home</span>
             </Link>
-            <Link href="/#contact" className="btn btn-ghost btn-lg">
+            <Link href="/contact" className="btn btn-ghost btn-lg">
               <span className="btn-label">Contact us</span>
             </Link>
           </div>

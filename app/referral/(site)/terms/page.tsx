@@ -5,7 +5,7 @@ import { CONTACT } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Program rules",
-  description: "Rules and terms of the GOBT Referral Program: rewards, limits, payouts and fair use.",
+  description: "Rules and terms of the GOBT Referral Program: how referrals are counted, rewards and points, limits, payouts, taxes and fair use.",
   alternates: { canonical: "/referral/terms" },
 };
 

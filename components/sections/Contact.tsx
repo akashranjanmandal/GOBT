@@ -8,7 +8,7 @@ import { IconCheck } from "@/components/ui/icons";
 import { track } from "@/lib/analytics";
 import { EVT_GUIDE_FILL, EVT_GUIDE_SUBMIT, explainEmail, explainMessage, guideSay, type GuideField } from "@/lib/guide";
 
-type Field = "name" | "email" | "company" | "message";
+type Field = "name" | "email" | "phone" | "company" | "message";
 type Phase = "idle" | "sending" | "sent" | "error";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -39,7 +39,8 @@ const SEND_FAILED = {
 };
 
 export default function Contact() {
-  const [form, setForm] = useState<Record<Field, string>>({ name: "", email: "", company: "", message: "" });
+  const [form, setForm] = useState<Record<Field, string>>({ name: "", email: "", phone: "", company: "", message: "" });
+  const [website, setWebsite] = useState(""); // hidden field that only bots fill in
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [phase, setPhase] = useState<Phase>("idle");
   const messageRef = useRef<HTMLTextAreaElement>(null);
@@ -109,7 +110,7 @@ export default function Contact() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, website, page: window.location.pathname }),
       });
       setPhase(res.ok ? "sent" : "error");
       if (res.ok) {
@@ -130,7 +131,7 @@ export default function Contact() {
         value={form[k]}
         onChange={set(k)}
         onBlur={onBlur(k)}
-        autoComplete={k === "name" ? "name" : k === "email" ? "email" : k === "company" ? "organization" : "off"}
+        autoComplete={k === "name" ? "name" : k === "email" ? "email" : k === "phone" ? "tel" : k === "company" ? "organization" : "off"}
         aria-invalid={!!errors[k]}
         aria-describedby={errors[k] ? `cf-${k}-err` : undefined}
         placeholder=" "
@@ -167,6 +168,12 @@ export default function Contact() {
                 <a href={`mailto:${CONTACT.email}`} data-magnetic>
                   {CONTACT.email}
                 </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Call</dt>
+              <dd>
+                <a href={CONTACT.tel}>{CONTACT.phone}</a>
               </dd>
             </div>
             <div>
@@ -209,7 +216,7 @@ export default function Contact() {
                 .
               </p>
               <button className="btn btn-ghost" onClick={() => {
-                setForm({ name: "", email: "", company: "", message: "" });
+                setForm({ name: "", email: "", phone: "", company: "", message: "" });
                 setPhase("idle");
               }}>
                 <span className="btn-label">Send another</span>
@@ -221,7 +228,11 @@ export default function Contact() {
                 {field("name", "Full name")}
                 {field("email", "Email address", "email")}
               </div>
-              {field("company", "Company", "text", false)}
+              <div className="cf-row">
+                {field("phone", "Phone / WhatsApp", "tel", false)}
+                {field("company", "Company", "text", false)}
+              </div>
+              <input className="cf-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} />
               <div className={`cf-field cf-area${form.message ? " has-value" : ""}${errors.message ? " has-error" : ""}`}>
                 <textarea
                   id="cf-message"

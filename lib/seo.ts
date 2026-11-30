@@ -14,7 +14,7 @@ export const SITE = {
   legalName: "GOBT — Group Of Blooming Technicians",
   tagline: "Deep-Tech, AI & Software Development Company in India",
   description:
-    "GOBT (Group Of Blooming Technicians) is a DPIIT-recognised deep-tech company in Kolkata, India, delivering AI solutions, digital transformation, web development, mobile app development and custom software for businesses across India.",
+    "DPIIT-recognised software company in Kolkata building websites, mobile apps, custom software and AI for businesses in India, the US, UK, Australia and Europe.",
   email: "info@gobt.in",
   phone: "+91-8972297093",
   city: "Kolkata",
@@ -381,7 +381,7 @@ export function organizationLd() {
         email: SITE.email,
         telephone: SITE.phone,
         address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },
-        areaServed: { "@type": "Country", name: "India" },
+        areaServed: ["India", "United States", "United Kingdom", "Australia", "Canada", "European Union"].map((name) => ({ "@type": "Country", name })),
         foundingLocation: { "@type": "Place", name: `${SITE.city}, ${SITE.region}, India` },
         founder: { "@type": "Person", name: TEAM[0].name, jobTitle: TEAM[0].title },
         employee: TEAM.map((m) => ({ "@type": "Person", name: m.name, jobTitle: m.title })),

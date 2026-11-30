@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
   alternates: { canonical: "/certificates" },
-  openGraph: { type: "website", locale: "en_IN", url: "/certificates", siteName: SITE.name, title: TITLE, description: DESCRIPTION },
+  openGraph: { type: "website", locale: "en_IN", url: "/certificates", siteName: SITE.name, title: TITLE, description: DESCRIPTION, images: ["/opengraph-image"] },
 };
 
 export default async function CertificatesPage({ searchParams }: { searchParams: Promise<{ q?: string; type?: string }> }) {

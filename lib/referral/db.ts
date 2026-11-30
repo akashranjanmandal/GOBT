@@ -277,6 +277,20 @@ const SCHEMA = [
     consent_at INTEGER NOT NULL,
     created_at INTEGER NOT NULL
   )`,
+  /* every enquiry from the website contact form, kept even if the email fails */
+  `CREATE TABLE IF NOT EXISTS enquiries (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    phone TEXT,
+    company TEXT,
+    message TEXT NOT NULL,
+    page TEXT,
+    referrer_code TEXT,
+    status TEXT NOT NULL DEFAULT 'new',
+    note TEXT,
+    created_at INTEGER NOT NULL
+  )`,
   /* small site settings, e.g. the directors' signature images */
   `CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,

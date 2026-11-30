@@ -6233,7 +6233,7 @@ html.is-locked .gd-trail {
   line-height: 1.5;
 }
 .ck p { flex: 1 1 320px; margin: 0; }
-.ck a { color: var(--gold); }
+.ck a { color: var(--gold); text-decoration: underline; }
 .ck-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
 /* consent lines under forms */
@@ -6246,3 +6246,46 @@ html.is-locked .gd-trail {
 .legal table { width: 100%; margin: 0.8rem 0 1.2rem; border-collapse: collapse; font-size: 0.85rem; display: block; overflow-x: auto; }
 .legal th, .legal td { padding: 0.55rem 0.7rem; border: 1px solid var(--line-2); text-align: left; vertical-align: top; color: var(--ink-2); }
 .legal th { color: var(--ink); }
+.cf-trap { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+/* ── call / WhatsApp / quote, always in reach ── */
+.lb { position: fixed; z-index: 80; display: flex; gap: 0.5rem; }
+.lb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.75rem 1.05rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s var(--ease-out);
+}
+.lb-btn:hover { transform: translateY(-2px); }
+.lb-btn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.lb-btn svg { width: 1.15rem; height: 1.15rem; fill: currentColor; flex: none; }
+.lb-call { background: #1d1a14; color: var(--ink); border: 1px solid var(--line-2); }
+.lb-wa { background: #25d366; color: #062a14; }
+.lb-quote { background: var(--gold); color: #1a1206; }
+@media (min-width: 900px) {
+  .lb { left: 1.25rem; bottom: 1.25rem; }
+}
+@media (max-width: 899px) {
+  .lb {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    gap: 0;
+    padding: 0.5rem 0.6rem calc(0.5rem + env(safe-area-inset-bottom));
+    background: rgba(8, 6, 4, 0.94);
+    border-top: 1px solid var(--line-2);
+    backdrop-filter: blur(10px);
+  }
+  .lb-btn { flex: 1; margin: 0 0.25rem; padding: 0.7rem 0.4rem; box-shadow: none; font-size: 0.86rem; }
+  body:has(.lb) { padding-bottom: calc(4.2rem + env(safe-area-inset-bottom)); }
+  body:has(.lb) .ck { bottom: calc(5rem + env(safe-area-inset-bottom)); }
+}
+@media print { .lb { display: none; } }
+.ab-team .sp-work-img { aspect-ratio: 1; }

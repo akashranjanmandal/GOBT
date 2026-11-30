@@ -40,7 +40,7 @@ export default function Nav({ light = false }: { light?: boolean }) {
         </Link>
 
         <Link
-          href="/#contact"
+          href="/contact"
           className="btn btn-gold nav-cta"
           data-magnetic
           onClick={(e) => onSectionLink(e, "#contact")}

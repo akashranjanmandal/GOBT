@@ -27,8 +27,9 @@ export default function Privacy() {
       <h2>What we collect, and why</h2>
       <h3>Contact form, project estimator, email and WhatsApp</h3>
       <p>
-        Your name, email address, phone number (if given), company name (optional), the details of your project or estimate, and your message. We use them to
-        reply to you, discuss your project, and prepare proposals or quotations you ask for.
+        Your name, email address, phone or WhatsApp number (if given), company name (optional), the details of your project or estimate, your message and the
+        page you sent it from. These are saved in our secure staff system and emailed to our team. We use them to reply to you, discuss your project, and prepare
+        proposals or quotations you ask for.
       </p>
 
       <h3>Internship and job applications</h3>
@@ -186,6 +187,23 @@ export default function Privacy() {
         <li>raise a grievance with us, and then with the Data Protection Board of India if it isn&apos;t resolved.</li>
       </ul>
       <p>To use any of these rights, email {mail}. We respond within 30 days.</p>
+
+      <h2>Visitors and clients outside India</h2>
+      <h3>European Union, EEA and United Kingdom (GDPR / UK GDPR)</h3>
+      <p>
+        We process your data on these legal bases: <strong>contract</strong> (to answer your enquiry and deliver work you ask for), <strong>consent</strong>
+        (analytics cookies, applications, Academy registrations; you can withdraw it at any time) and <strong>legitimate interests</strong> (security, fraud
+        prevention, improving our services). Your data is handled by us in India and by the providers listed above; where it leaves the EEA or UK we rely on
+        safeguards such as the European Commission&apos;s Standard Contractual Clauses used by those providers. In addition to the rights above you can ask
+        for a copy of your data in a portable format, object to processing based on legitimate interests, and complain to your local data protection authority.
+      </p>
+      <h3>California, USA (CCPA / CPRA)</h3>
+      <p>
+        We do not sell your personal information or share it for cross-context behavioural advertising, and we do not use sensitive personal information to
+        infer characteristics about you. You can ask to know what we collect and why, and to correct or delete it, by emailing {mail}. We will not treat you
+        differently for using these rights.
+      </p>
+      <p>Wherever you are, we respond to requests within 30 days.</p>
 
       <h2>Children</h2>
       <p>

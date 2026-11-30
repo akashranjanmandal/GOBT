@@ -7,13 +7,14 @@ import { Suspense } from "react";
 import Analytics from "@/components/Analytics";
 import SiteTracker from "@/components/analytics/SiteTracker";
 import CookieConsent from "@/components/CookieConsent";
+import LeadBar from "@/components/LeadBar";
 
 const display = Unbounded({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 const sans = localFont({
   src: [
-    { path: "../public/fonts/GoogleSans-Variable.ttf", style: "normal", weight: "100 900" },
-    { path: "../public/fonts/GoogleSans-Variable-Italic.ttf", style: "italic", weight: "100 900" },
+    /* italic is used for a few words only; the browser slants these itself, saving a 94 KB preload */
+    { path: "../public/fonts/GoogleSans-Variable.woff2", style: "normal", weight: "100 900" },
   ],
   variable: "--font-sans",
   display: "swap",
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
   creator: SITE.name,
   publisher: SITE.name,
   category: "technology",
-  alternates: { canonical: "/", languages: { "en-IN": "/" } },
+  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
@@ -80,13 +81,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-IN" className={`${display.variable} ${mono.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${mono.variable} ${sans.variable}`} suppressHydrationWarning>
       <body suppressHydrationWarning>
         {children}
         <Analytics />
         <Suspense fallback={null}>
           <SiteTracker />
         </Suspense>
+        <LeadBar />
         <CookieConsent />
       </body>
     </html>

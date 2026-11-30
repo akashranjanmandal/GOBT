@@ -19,7 +19,9 @@ export const NAV_ITEMS = [
 export const CONTACT = {
   email: "info@gobt.in",
   careers: "career@gobt.in",
-  whatsapp: "https://wa.me/918972297093",
+  whatsapp: "https://wa.me/918972297093?text=Hi%20GOBT%2C%20I%27d%20like%20to%20discuss%20a%20project.",
+  phone: "+91 89722 97093",
+  tel: "tel:+918972297093",
   location: "Kolkata, India",
   coords: "22.5726° N · 88.3639° E",
 };

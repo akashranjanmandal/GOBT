@@ -5,10 +5,11 @@ import { CONTACT, TESTIMONIALS, WORKS } from "@/lib/content";
 import { SERVICE_PAGES, SITE, faqLd, jsonLd, servicePath, workPath } from "@/lib/seo";
 import Nav from "@/components/ui/Nav";
 import Footer from "@/components/sections/Footer";
+import Contact from "@/components/sections/Contact";
 
 const TITLE = "Software, Web & App Development Company in Kolkata";
 const DESCRIPTION =
-  "GOBT is a DPIIT-recognised software company in Kolkata building websites, mobile apps, custom software and AI for Kolkata and West Bengal businesses. Meet us in person.";
+  "DPIIT-recognised software company in Kolkata building websites, mobile apps, custom software and AI for businesses across Kolkata and West Bengal.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -22,10 +23,28 @@ export const metadata: Metadata = {
     "digital transformation Kolkata",
   ],
   alternates: { canonical: "/kolkata" },
-  openGraph: { type: "website", locale: "en_IN", url: "/kolkata", siteName: SITE.name, title: TITLE, description: DESCRIPTION },
+  openGraph: { type: "website", locale: "en_IN", url: "/kolkata", siteName: SITE.name, title: TITLE, description: DESCRIPTION, images: ["/opengraph-image"] },
 };
 
+/* neighbourhoods and nearby cities we serve, also listed in the page's structured data */
+const AREAS = ["Salt Lake Sector V", "New Town & Rajarhat", "Park Street", "Ballygunge", "Behala", "Garia & Jadavpur", "Dum Dum", "Howrah"];
+const BENGAL = ["Durgapur", "Asansol", "Siliguri", "Kharagpur", "Haldia", "Bardhaman", "Kalyani", "Diamond Harbour & Falta"];
+const NEEDS = [
+  { t: "Business websites that bring enquiries", d: "Fast, mobile-first sites for manufacturers, consultancies, clinics, schools and shops, built to rank for searches in Kolkata." },
+  { t: "E-commerce and online ordering", d: "Online stores, catalogues and ordering with UPI and card payments, delivery tracking and WhatsApp updates." },
+  { t: "Apps for customers and staff", d: "Android and iOS apps for bookings, deliveries, field teams and loyalty, with an admin panel you control." },
+  { t: "Software that replaces spreadsheets", d: "Billing, inventory, CRM, HR and reporting dashboards built around how your business already works." },
+];
+
 const FAQS = [
+  {
+    q: "Do you work with businesses outside Kolkata?",
+    a: "Yes. We work across West Bengal, including Howrah, Durgapur, Asansol and Siliguri, and with clients all over India and abroad. Most projects run online with in-person meetings when they help.",
+  },
+  {
+    q: "How quickly do you reply to an enquiry?",
+    a: "Within 24 hours, usually the same day. For the fastest answer, call or WhatsApp us at +91 89722 97093.",
+  },
   {
     q: "Can we meet your team in Kolkata?",
     a: "Yes. GOBT is based in Kolkata, so we can meet in person for discovery workshops, design reviews and launch — and keep the weekly previews online in between.",
@@ -64,6 +83,8 @@ export default function Kolkata() {
       address: { "@type": "PostalAddress", addressLocality: SITE.city, addressRegion: SITE.region, addressCountry: SITE.country },
       areaServed: [
         { "@type": "City", name: "Kolkata" },
+        { "@type": "City", name: "Howrah" },
+        ...BENGAL.map((name) => ({ "@type": "City", name: name.split(" & ")[0] })),
         { "@type": "State", name: "West Bengal" },
       ],
     },
@@ -97,7 +118,7 @@ export default function Kolkata() {
             businesses in Kolkata and across West Bengal — and we&apos;re close enough to sit at your table.
           </p>
           <div className="sp-ctas">
-            <Link href="/#contact" className="btn btn-gold btn-lg">
+            <Link href="#contact" className="btn btn-gold btn-lg">
               <span className="btn-label">Meet us in Kolkata</span>
               <span className="btn-arrow" aria-hidden="true">↗</span>
             </Link>
@@ -117,6 +138,35 @@ export default function Kolkata() {
             Our Kolkata work spans engineering consultancies and educational institutions — corporate websites, student
             portals and full digital transformation, built to rank for the searches your customers make in the city.
           </p>
+        </section>
+
+        <section className="sp-block wrap" aria-labelledby="k-needs">
+          <h2 className="sp-h2" id="k-needs">
+            What Kolkata businesses ask us to build
+          </h2>
+          <ul className="sp-grid">
+            {NEEDS.map((n) => (
+              <li className="sp-card" key={n.t}>
+                <h3>{n.t}</h3>
+                <p>{n.d}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="sp-block wrap" aria-labelledby="k-areas">
+          <h2 className="sp-h2" id="k-areas">
+            Areas we serve in Kolkata and West Bengal
+          </h2>
+          <p className="sp-lede">
+            In Kolkata we regularly meet clients in {AREAS.slice(0, -1).join(", ")} and {AREAS[AREAS.length - 1]}. Across West Bengal we work with businesses in{" "}
+            {BENGAL.slice(0, -1).join(", ")} and {BENGAL[BENGAL.length - 1]}.
+          </p>
+          <ul className="sp-stack" aria-label="Areas served">
+            {[...AREAS, ...BENGAL].map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
         </section>
 
         {quotes.length > 0 && (
@@ -184,14 +234,7 @@ export default function Kolkata() {
           </div>
         </section>
 
-        <section className="sp-cta wrap">
-          <h2 className="sp-h2">Building something in Kolkata?</h2>
-          <p>Tell us about it — we reply within 24 hours and can meet you in person.</p>
-          <Link href="/#contact" className="btn btn-gold btn-lg">
-            <span className="btn-label">Talk to GOBT</span>
-            <span className="btn-arrow" aria-hidden="true">↗</span>
-          </Link>
-        </section>
+        <Contact />
       </main>
       <Footer />
     </>
