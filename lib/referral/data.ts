@@ -1,6 +1,5 @@
 import "server-only";
 import { normaliseMobile } from "@/lib/academy";
-import { MAIL_FROM, escapeHtml, mailer } from "@/lib/mailer";
 import { LEAD_STATUSES, REFERRAL, STATUS_LABEL, inr, type LeadStatus } from "./config";
 import { db, now } from "./db";
 import { EMAIL_RE, type User } from "./auth";
@@ -110,7 +109,6 @@ export async function submitLead(user: User, input: LeadInput): Promise<{ ok: tr
     args: [user.id, name, phone, email || null, company || null, need, t, t],
   });
   await logActivity(user.id, user.name ?? user.email, "lead", `${user.name ?? user.email} referred ${name}`);
-  await announceLead({ name, phone, email, company, need }, user, "form");
   return { ok: true };
 }
 
@@ -144,39 +142,6 @@ export async function attributeLinkLead(
   } catch (error) {
     console.error("[referral] link attribution failed:", error);
     return null;
-  }
-}
-
-async function announceLead(
-  lead: { name: string; phone: string; email: string; company: string; need: string },
-  by: User,
-  source: "form" | "link"
-) {
-  const rows: [string, string][] = [
-    ["Lead", lead.name],
-    ["Phone", lead.phone ? `+91 ${lead.phone}` : "—"],
-    ["Email", lead.email || "—"],
-    ["Company", lead.company || "—"],
-    ["Needs", lead.need],
-    ["Referred by", `${by.name ?? by.email} (${by.code})`],
-    ["Source", source === "form" ? "Referral dashboard" : "Referral link"],
-  ];
-  if (process.env.NODE_ENV !== "production" && process.env.REFERRAL_SEND_EMAIL !== "1") {
-    console.info(`[referral] new lead (email skipped in development): ${lead.name} via ${by.code}`);
-    return;
-  }
-  try {
-    await mailer.sendMail({
-      from: MAIL_FROM,
-      to: REFERRAL.salesInbox,
-      subject: `New referral lead: ${lead.name} (via ${by.code})`,
-      text: rows.map(([k, v]) => `${k}: ${v}`).join("\n"),
-      html: `<table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${rows
-        .map(([k, v]) => `<tr><td style="padding:6px 14px 6px 0;color:#666">${escapeHtml(k)}</td><td style="padding:6px 0">${escapeHtml(v)}</td></tr>`)
-        .join("")}</table>`,
-    });
-  } catch (error) {
-    console.error("[referral] could not email new lead:", error);
   }
 }
 

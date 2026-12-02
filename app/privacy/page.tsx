@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 export default function Privacy() {
   const mail = <a href={`mailto:${SITE.email}`}>{SITE.email}</a>;
   return (
-    <LegalPage title="Privacy Policy" updated="30 November 2026">
+    <LegalPage title="Privacy Policy" updated="3 December 2026">
       <p>
         This policy explains how {SITE.legalName} (&ldquo;GOBT&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), based in {SITE.city}, {SITE.region}, India,
         collects, uses, shares and protects personal data through {SITE.url.replace("https://", "")} and the services offered on it. Under India&apos;s Digital
@@ -28,7 +28,7 @@ export default function Privacy() {
       <h3>Contact form, project estimator, email and WhatsApp</h3>
       <p>
         Your name, email address, phone or WhatsApp number (if given), company name (optional), the details of your project or estimate, your message and the
-        page you sent it from. These are saved in our secure staff system and emailed to our team. We use them to reply to you, discuss your project, and prepare
+        page you sent it from. These are saved in our secure staff system (they are not sent by email). We use them to reply to you, discuss your project, and prepare
         proposals or quotations you ask for.
       </p>
 
@@ -73,6 +73,13 @@ export default function Privacy() {
         scroll, page loading speed, and clicks on our WhatsApp, phone and email links. A random identifier stored in your browser lets us count returning
         visitors. <strong>We do not store your IP address</strong>, and this data is not used to identify you or for advertising. If you choose &ldquo;Essential
         only&rdquo;, none of this is collected.
+      </p>
+
+      <h3>Spam and abuse protection</h3>
+      <p>
+        To stop automated spam, each browser can send one form (enquiry, application or registration) per day. For this we set an essential cookie with a
+        random identifier and keep a one-way, scrambled code made from your network (IP) address. The address itself is not stored, the code cannot be turned
+        back into it, and both are deleted after 2 days. Our legal basis is our legitimate interest in keeping the service secure.
       </p>
 
       <h3>Staff panel</h3>
@@ -127,6 +134,12 @@ export default function Privacy() {
             <td>30 days</td>
           </tr>
           <tr>
+            <td>gobt_sid</td>
+            <td>Essential (cookie)</td>
+            <td>Random identifier that limits form submissions to one a day, to stop spam</td>
+            <td>1 year</td>
+          </tr>
+          <tr>
             <td>gobt_admin</td>
             <td>Essential (cookie)</td>
             <td>Keeps GOBT staff logged in to the admin panel</td>
@@ -157,7 +170,7 @@ export default function Privacy() {
           <strong>Turso</strong> (our database, hosted in Mumbai, India).
         </li>
         <li>
-          <strong>Google</strong> (email delivery through Gmail / Google Workspace, Search Console, and Google Analytics if enabled).
+          <strong>Google</strong> (login codes and staff reports through Gmail / Google Workspace, Search Console, and Google Analytics if enabled).
         </li>
       </ul>
       <p>

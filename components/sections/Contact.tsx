@@ -41,6 +41,7 @@ const SEND_FAILED = {
 export default function Contact() {
   const [form, setForm] = useState<Record<Field, string>>({ name: "", email: "", phone: "", company: "", message: "" });
   const [website, setWebsite] = useState(""); // hidden field that only bots fill in
+  const [fail, setFail] = useState(""); // the server's reason, e.g. already sent today
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [phase, setPhase] = useState<Phase>("idle");
   const messageRef = useRef<HTMLTextAreaElement>(null);
@@ -113,6 +114,7 @@ export default function Contact() {
         body: JSON.stringify({ ...form, website, page: window.location.pathname }),
       });
       setPhase(res.ok ? "sent" : "error");
+      setFail(res.status === 429 ? (((await res.json().catch(() => ({}))) as { error?: string }).error ?? "") : "");
       if (res.ok) {
         track("generate_lead", { form: "contact" });
         guideSay({ text: "Message sent! We'll get back to you within 24 hours.", mood: "happy", ttl: 6000 });
@@ -255,7 +257,11 @@ export default function Contact() {
 
               {phase === "error" && (
                 <p className="cf-fail" role="alert">
-                  We couldn&apos;t send your message. Please email us at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> or try again.
+                  {fail || (
+                    <>
+                      We couldn&apos;t send your message. Please call or WhatsApp us at <a href={CONTACT.tel}>{CONTACT.phone}</a>, or try again.
+                    </>
+                  )}
                 </p>
               )}
 

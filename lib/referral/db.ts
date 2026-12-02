@@ -291,6 +291,18 @@ const SCHEMA = [
     note TEXT,
     created_at INTEGER NOT NULL
   )`,
+  /* one public form submission per browser session per day (anti-spam);
+     the network address is kept only as a salted hash, and rows are
+     deleted after two days */
+  `CREATE TABLE IF NOT EXISTS form_writes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    form TEXT NOT NULL,
+    session TEXT NOT NULL,
+    ip_hash TEXT,
+    created_at INTEGER NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS form_writes_session ON form_writes (session, created_at)`,
+  `CREATE INDEX IF NOT EXISTS form_writes_ip ON form_writes (ip_hash, created_at)`,
   /* small site settings, e.g. the directors' signature images */
   `CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,

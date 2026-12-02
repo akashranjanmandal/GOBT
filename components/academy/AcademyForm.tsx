@@ -25,6 +25,7 @@ export default function AcademyForm() {
   const [errors, setErrors] = useState<Partial<Record<keyof Form, string>>>({});
   const [phase, setPhase] = useState<Phase>("idle");
   const [website, setWebsite] = useState(""); // hidden field that only bots fill in
+  const [fail, setFail] = useState(""); // the server's reason, e.g. already sent today
 
   /* /academy/form?course=python-ai preselects that course */
   useEffect(() => {
@@ -66,6 +67,7 @@ export default function AcademyForm() {
         body: JSON.stringify({ ...data, website, consent: true }),
       });
       setPhase(res.ok ? "sent" : "error");
+      setFail(res.status === 429 ? (((await res.json().catch(() => ({}))) as { error?: string }).error ?? "") : "");
       if (res.ok) {
         track("generate_lead", { form: "academy", course: data.course });
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -230,11 +232,15 @@ export default function AcademyForm() {
 
       {phase === "error" && (
         <p className="af2-fail" role="alert">
-          Sorry, we couldn&apos;t send your registration. Please try again, or WhatsApp us at{" "}
-          <a href={ACADEMY.whatsapp} target="_blank" rel="noopener noreferrer">
-            {ACADEMY.phone}
-          </a>
-          .
+          {fail || (
+            <>
+              Sorry, we couldn&apos;t send your registration. Please try again, or WhatsApp us at{" "}
+              <a href={ACADEMY.whatsapp} target="_blank" rel="noopener noreferrer">
+                {ACADEMY.phone}
+              </a>
+              .
+            </>
+          )}
         </p>
       )}
 

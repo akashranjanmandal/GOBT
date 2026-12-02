@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { OPEN_JOBS } from "@/lib/content";
 import { db } from "@/lib/referral/db";
+import { LIMIT_MESSAGE, canSubmit, recordSubmit } from "@/lib/forms/limit";
 
 /* Internship applications from gobt.in/careers → the admin panel (no email) */
 
@@ -39,6 +40,9 @@ export async function POST(req: Request) {
     /* trust the file's contents, not its name */
     if (bytes.subarray(0, 5).toString("latin1") !== "%PDF-") return NextResponse.json({ error: "The resume must be a PDF file." }, { status: 400 });
 
+    const limit = await canSubmit();
+    if (!limit.ok) return NextResponse.json({ error: LIMIT_MESSAGE }, { status: 429 });
+
     const c = await db();
     const t = Date.now();
     /* the same person applying for the same role twice in a day is a double click */
@@ -50,6 +54,7 @@ export async function POST(req: Request) {
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new', ?, ?)`,
       args: [role, name, email, phone, college, course, year, links || null, message || null, `data:application/pdf;base64,${bytes.toString("base64")}`, file.name.slice(0, 120), t, t],
     });
+    await recordSubmit("careers", limit);
     return NextResponse.json({ success: true });
   } catch (error) {
     console.error("Application failed:", error);
